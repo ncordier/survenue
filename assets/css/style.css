@@ -1,0 +1,283 @@
+:root {
+  --color-primary: #556b2f;       /* olive drab — original title color */
+  --color-heading: #993366;        /* original section heading purple */
+  --color-subheading: #339966;     /* original green subheadings */
+  --color-text: #1a1a1a;
+  --color-bg: #fafaf7;
+  --color-card: #ffffff;
+  --color-link: #2a5db0;
+  --color-border: #e0ddd5;
+  --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+  --max-width: 820px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 17px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.7;
+}
+
+/* ── Layout ─────────────────────────────────────────── */
+
+.site-header {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 2.5rem 1.5rem 2rem;
+  text-align: center;
+}
+
+.site-header h1 {
+  font-family: var(--font-heading);
+  font-size: 1.9rem;
+  margin: 0 0 0.4rem;
+  letter-spacing: 0.02em;
+}
+
+.site-header .subtitle {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+.site-nav {
+  background: #fff;
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.6rem 1.5rem;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 1.2rem;
+}
+
+.site-nav a {
+  color: var(--color-link);
+  text-decoration: none;
+  font-size: 0.92rem;
+  padding: 0.25rem 0.4rem;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  background: #eef2e6;
+  text-decoration: underline;
+}
+
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+/* ── Typography ─────────────────────────────────────── */
+
+h2 {
+  font-family: var(--font-heading);
+  color: var(--color-heading);
+  font-size: 1.5rem;
+  border-bottom: 2px solid var(--color-heading);
+  padding-bottom: 0.3rem;
+  margin: 0 0 1.2rem;
+}
+
+h3 {
+  color: var(--color-subheading);
+  font-size: 1.15rem;
+  margin: 1.8rem 0 0.5rem;
+}
+
+h4 {
+  color: var(--color-subheading);
+  font-size: 1.05rem;
+  margin: 1.4rem 0 0.4rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.8rem 1.2rem;
+  border-left: 4px solid var(--color-subheading);
+  background: #f4f8f4;
+  font-style: italic;
+}
+
+blockquote footer {
+  font-style: normal;
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 0.4rem;
+}
+
+/* ── Home page cards ────────────────────────────────── */
+
+.hero {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.hero .problematique {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1.2rem 1.5rem;
+  max-width: 620px;
+  margin: 1.5rem auto 0;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.card-grid a {
+  display: block;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1.2rem 1.4rem;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.card-grid a:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.card-grid .card-title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--color-heading);
+  margin-bottom: 0.3rem;
+}
+
+.card-grid .card-desc {
+  font-size: 0.88rem;
+  color: #666;
+}
+
+/* ── Formula boxes (Lorentz, IMC) ──────────────────── */
+
+.formula-box {
+  background: var(--color-card);
+  border: 1px solid #cc9966;
+  border-radius: 6px;
+  padding: 1rem 1.4rem;
+  margin: 1rem 0;
+  font-size: 0.98rem;
+}
+
+.formula-box .formula {
+  color: #c0392b;
+  font-weight: 600;
+}
+
+/* ── References ─────────────────────────────────────── */
+
+.references {
+  margin-top: 2.5rem;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.references h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.6rem;
+}
+
+.references ol {
+  padding-left: 1.4rem;
+}
+
+.references li {
+  margin-bottom: 0.5rem;
+}
+
+/* ── Footer ─────────────────────────────────────────── */
+
+.site-footer {
+  text-align: center;
+  padding: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.archive-link {
+  margin-top: 0.4rem;
+}
+
+.archive-link a {
+  color: #aaa;
+  font-size: 0.8rem;
+  text-decoration: none;
+  border-bottom: 1px dotted #ccc;
+}
+
+.archive-link a:hover {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 2rem;
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+
+@media (max-width: 600px) {
+  html {
+    font-size: 16px;
+  }
+  .site-header h1 {
+    font-size: 1.5rem;
+  }
+  .site-nav ul {
+    gap: 0.1rem 0.7rem;
+  }
+  .site-nav a {
+    font-size: 0.85rem;
+  }
+}
