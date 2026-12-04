@@ -7,7 +7,6 @@ Catégorie « Sciences et aliments ».
 (lecture incertaine sur la photo : « accidentaux » ou « occidentaux »)
 
 Photos originales : `PICT0031.JPG` à `PICT0039.JPG` ; copies classées : `photos_organisees/` ; transcriptions page par page : `transcription/`.
-Version avec images intégrées : [carnet-de-bord.md](carnet-de-bord.md).
 
 ---
 
@@ -112,4 +111,4 @@ J'ai préféré m'orienter vers les relations entre obésité et modes de vie, c
 
 Enfin, la recherche a été progressive, de nombreux documents ont été trouvés, mais le véritable travail en groupe a été trop tardif : ce sera le point à améliorer pour une prochaine recherche.
 
-Photo : `photos_organisees/compte-rendu-2003-04-21.jpg` (`Compte rendu TPE obésité.JPG`) — transcription complète : [transcription/compte-rendu.md](transcription/compte-rendu.md)
+Photo : `photos_organisees/compte-rendu-2003-04-21.jpg` (`Compte rendu TPE obésité.JPG`) — transcription complète : `transcription/compte-rendu.md`
