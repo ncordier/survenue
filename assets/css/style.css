@@ -1,7 +1,7 @@
 :root {
   --color-primary: #556b2f;       /* olive drab — original title color */
   --color-heading: #993366;        /* original section heading purple */
-  --color-subheading: #339966;     /* original green subheadings */
+  --color-subheading: #1f6f43;     /* darker green for accessible contrast */
   --color-text: #1a1a1a;
   --color-bg: #fafaf7;
   --color-card: #ffffff;
@@ -235,7 +235,7 @@ blockquote footer {
   padding: 1.5rem;
   border-top: 1px solid var(--color-border);
   font-size: 0.85rem;
-  color: #888;
+  color: #595959;
 }
 
 .archive-link {
@@ -243,10 +243,10 @@ blockquote footer {
 }
 
 .archive-link a {
-  color: #aaa;
+  color: #595959;
   font-size: 0.8rem;
   text-decoration: none;
-  border-bottom: 1px dotted #ccc;
+  border-bottom: 1px dotted #777;
 }
 
 .archive-link a:hover {
@@ -265,7 +265,50 @@ blockquote footer {
   text-decoration: underline;
 }
 
-/* ── Responsive ─────────────────────────────────────── */
+/* Accessibility and motion */
+
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: var(--color-link);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.historical-note {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.site-nav a:focus-visible,
+.card-grid a:focus-visible,
+.back-link:focus-visible,
+.archive-link a:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .site-nav a,
+  .card-grid a {
+    transition: none;
+  }
+  .card-grid a:hover {
+    transform: none;
+  }
+}
+
+/* Responsive */
 
 @media (max-width: 600px) {
   html {
