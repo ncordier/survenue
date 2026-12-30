@@ -92,6 +92,7 @@ main {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 2rem 1.5rem 3rem;
+  scroll-margin-top: 7rem;
 }
 
 /* ── Typography ─────────────────────────────────────── */
@@ -193,6 +194,14 @@ blockquote footer {
 
 /* ── Formula boxes (Lorentz, IMC) ──────────────────── */
 
+.content-note {
+  margin: 1.5rem 0;
+  padding: 1rem 1.2rem;
+  background: #eef4fb;
+  border-left: 4px solid var(--color-link);
+  border-radius: 0 6px 6px 0;
+}
+
 .formula-box {
   background: var(--color-card);
   border: 1px solid #cc9966;
@@ -226,6 +235,7 @@ blockquote footer {
 
 .references li {
   margin-bottom: 0.5rem;
+  scroll-margin-top: 7rem;
 }
 
 /* ── Footer ─────────────────────────────────────────── */
@@ -238,18 +248,18 @@ blockquote footer {
   color: #595959;
 }
 
-.archive-link {
+.secondary-links {
   margin-top: 0.4rem;
 }
 
-.archive-link a {
+.secondary-links a {
   color: #595959;
   font-size: 0.8rem;
   text-decoration: none;
   border-bottom: 1px dotted #777;
 }
 
-.archive-link a:hover {
+.secondary-links a:hover {
   color: var(--color-primary);
   border-bottom-color: var(--color-primary);
 }
@@ -287,10 +297,7 @@ blockquote footer {
   font-weight: 600;
 }
 
-.site-nav a:focus-visible,
-.card-grid a:focus-visible,
-.back-link:focus-visible,
-.archive-link a:focus-visible {
+a:focus-visible {
   outline: 2px solid var(--color-link);
   outline-offset: 3px;
 }
