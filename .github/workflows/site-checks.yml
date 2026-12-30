@@ -1,0 +1,38 @@
+name: Site checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate HTML
+        run: npx --yes html-validate@9.7.1 "*.html"
+      - name: Check site structure and local links
+        run: python3 scripts/check_site.py
+
+  accessibility:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install temporary accessibility tools
+        run: npm install --prefix /tmp/survenue-checks --no-audit --no-fund playwright@1.51.1 axe-core@4.10.3
+      - name: Install Chromium
+        run: /tmp/survenue-checks/node_modules/.bin/playwright install --with-deps chromium
+      - name: Start loopback server
+        run: python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/survenue-http.log 2>&1 &
+      - name: Run axe-core
+        run: NODE_PATH=/tmp/survenue-checks/node_modules node scripts/check_accessibility.cjs
